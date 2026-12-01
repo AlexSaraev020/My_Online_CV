@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generatedAt": "2026-12-01T08:08:20.925Z",
+    "generatedAt": "2026-12-01T17:43:45.271Z",
     "user": "AlexSaraev020",
-    "accountRepos": 10,
-    "eligible": 4,
+    "accountRepos": 11,
+    "eligible": 5,
     "skipped": [
       {
         "repo": "AlexSaraev020/My_Online_CV",
@@ -32,9 +32,110 @@
     ],
     "warnings": [],
     "partial": false,
-    "apiCallsRemaining": 4991
+    "apiCallsRemaining": 4970
   },
   "projects": [
+    {
+      "slug": "bunzo-burger",
+      "name": "Bunzo Burger",
+      "subtitle": "A concept quick-service counter — a menu board, a tower you build yourself, a bag that survives a reload",
+      "description": "A food-first concept site with an eight-line menu board, a build-your-own burger whose stack, sentence and price all come from the same state, and a combo bag persisted in localStorage. Vanilla HTML, CSS and JavaScript.",
+      "category": "Concept site",
+      "status": "live",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "WebP sprite layers",
+        "Google Fonts"
+      ],
+      "tags": [
+        "concept-ui",
+        "food",
+        "vanilla-js",
+        "css-custom-properties",
+        "dialogs",
+        "accessibility"
+      ],
+      "year": "2026",
+      "role": "Solo — concept, art direction, interface, interaction, deployment",
+      "live": "https://alexsaraev020.github.io/Bunzo_Burger/",
+      "repo": "https://github.com/AlexSaraev020/Bunzo_Burger",
+      "updated": "2026-12-01",
+      "sections": {
+        "overview": "Bunzo is a concept site for a quick-service counter, built to be looked at rather than to sell\nanything. One page, seven content sections and a closing call: a hero built around a burger stacked\nseven layers deep, a menu board of eight lines, a shared bucket, a wrap-and-strips spread, a\nbuild-your-own tower, three counter deals, and the Bunzo House with a counter search.\n\nEvery colour on the page was lifted off the food artwork itself — beef brown, cheddar yellow, fire\nsauce orange, kraft cream — so the palette is not chosen, it is sampled. The page ground stays near\nblack because the plates are warm food knocked out onto transparency, and the cream sections are the\npaper they are served on.\n\nThe menu names, prices, allergen lines and counter listings are invented sample content, and the\npage says so in the footer.",
+        "problem": "Fast-food sites are usually a hero photo, a grid of menu cards and a delivery CTA. That layout makes\nthe food small: the photographs become thumbnails inside boxes, and the interaction is a click\nthrough to an ordering app the site does not own.\n\nWhat the concept needed instead was a page where the artwork carries the design at the size the\nartwork deserves, the ordering interaction happens on the page itself, and nothing depends on a\nbackend, a framework or a build step.",
+        "solution": "The hero is not a photo with text over it. The burger is a full-height plate on the right and the\ncross-section on the left: eleven colour bars, each one named and each one the width of that layer\nin the real stack, so the reader can read the burger before reading the copy.\n\nThe menu board is a list, not a card grid. Hovering or tabbing a line paints that plate full-size in\nthe stage beside it, and the category chips filter the board. Opening a line gives the plate its own\ndialog with tags, an allergen line, and a sauce choice priced into the order — the sauce is both the\npage accent and a cart line.\n\nThe tower builder is the part that makes the concept work. Patties, cheese, sauce and extras are read\nfrom one state object, and everything visible comes out of that same object: the layered stack drawn\nfrom WebP sprites, the layer list (which removes exactly what the controls would), the one-sentence\nsummary, the price breakdown and the cart line. There is no second copy of the build to keep in step.\n\nThe combo bag is a native `<dialog>` persisted in `localStorage`, restored on the next visit with a\nlabelled notice, and the deal saving is worked out from what is actually in the bag rather than from\na fixed promotional price.",
+        "features": "- Eight menu lines with six category filters and a live hover preview stage\n- Per-plate sauce choice, priced into the order, with allergen lines\n- Build-your-own tower: 1–5 patties, cheese, sauce, two extras, with a live stacked preview, a layer list you can strip back, and a written price breakdown\n- Combo bag with quantities, localStorage persistence, and deal saving computed from the bag\n- Artwork gallery dialog with prev/next and arrow-key navigation\n- Counter search across sample listings\n- Keyboard path throughout: skip link, focus returned to the trigger on dialog close, `aria-live` on price, stack summary and results\n- `prefers-reduced-motion` honoured; a `<noscript>` note explains what still reads without JavaScript",
+        "architecture": "Three files and an image folder, no build step: `index.html`, `styles.css`, `app.js`, `assets/`. The\nstylesheet is one `@layer` of layout primitives plus a block of custom properties for the palette,\ntype scale and motion timings; breakpoints re-flow those properties rather than overriding\ncomponents. Three hero background images are swapped by breakpoint instead of cropping one.\n\n`app.js` is a single IIFE. The reveal animation and the section-tracked nav run first, before any\nfeature that can throw, and the page only hides content once the script has really started — a script\nfailure shows the whole page instead of leaving it transparent. Items, combos and store listings are\nplain data at the top of the file, which is the swap-in point for real content.\n\nThe burger stack is composed from nine WebP layer sprites, each described in one config table by its\nart size, the width it draws at, the rise it gives the layer above it, and its own slide and tilt. The\nstack scales to its container from that table, so the builder preview and the layer list are painted\nfrom the same source.",
+        "challenges": "The builder was the hard part, and the difficulty was state rather than drawing. The stack preview,\nthe removable layer list, the summary sentence and the price all started as four separate renderers\nthat agreed most of the time. Making them all projections of one `state.build` is what stopped them\ndrifting.\n\nThe second was keeping the page readable when JavaScript fails. Reveals hide content, so they are\ngated behind a class the script adds itself, the IntersectionObserver path has a fallback that shows\neverything, and `localStorage` is wrapped so a blocked storage does not take the page with it.",
+        "future": "There is no checkout, no account and no order backend, on purpose — this is a concept site, and the\nbag ends at \"Sent to the counter\" with a line saying nothing was actually placed. Swapping the\ninvented `ITEMS`, `COMBOS` and `STORES` arrays for real data, and wiring the bag to a real ordering\nendpoint, is the next step if the concept ever gets used."
+      },
+      "extras": [],
+      "repoUrl": "https://github.com/AlexSaraev020/Bunzo_Burger",
+      "repoName": "Bunzo_Burger",
+      "branch": "main",
+      "publishedFrom": "AlexSaraev020/Bunzo_Burger",
+      "images": [
+        {
+          "kind": "cover",
+          "src": "https://raw.githubusercontent.com/AlexSaraev020/Bunzo_Burger/main/docs/portfolio/bunzo-hero.jpg",
+          "path": "docs/portfolio/bunzo-hero.jpg",
+          "w": 1440,
+          "h": 1080
+        },
+        {
+          "kind": "gallery",
+          "src": "https://raw.githubusercontent.com/AlexSaraev020/Bunzo_Burger/main/docs/portfolio/bunzo-menu.jpg",
+          "path": "docs/portfolio/bunzo-menu.jpg",
+          "w": 1440,
+          "h": 1080
+        },
+        {
+          "kind": "gallery",
+          "src": "https://raw.githubusercontent.com/AlexSaraev020/Bunzo_Burger/main/docs/portfolio/bunzo-build.jpg",
+          "path": "docs/portfolio/bunzo-build.jpg",
+          "w": 1440,
+          "h": 1080
+        },
+        {
+          "kind": "gallery",
+          "src": "https://raw.githubusercontent.com/AlexSaraev020/Bunzo_Burger/main/docs/portfolio/bunzo-plate.jpg",
+          "path": "docs/portfolio/bunzo-plate.jpg",
+          "w": 1440,
+          "h": 1080
+        },
+        {
+          "kind": "gallery",
+          "src": "https://raw.githubusercontent.com/AlexSaraev020/Bunzo_Burger/main/docs/portfolio/bunzo-bucket.jpg",
+          "path": "docs/portfolio/bunzo-bucket.jpg",
+          "w": 1440,
+          "h": 1080
+        },
+        {
+          "kind": "gallery",
+          "src": "https://raw.githubusercontent.com/AlexSaraev020/Bunzo_Burger/main/docs/portfolio/bunzo-combos.jpg",
+          "path": "docs/portfolio/bunzo-combos.jpg",
+          "w": 1440,
+          "h": 1080
+        },
+        {
+          "kind": "gallery",
+          "src": "https://raw.githubusercontent.com/AlexSaraev020/Bunzo_Burger/main/docs/portfolio/bunzo-bag.jpg",
+          "path": "docs/portfolio/bunzo-bag.jpg",
+          "w": 1440,
+          "h": 1080
+        },
+        {
+          "kind": "gallery",
+          "src": "https://raw.githubusercontent.com/AlexSaraev020/Bunzo_Burger/main/docs/portfolio/bunzo-mobile.jpg",
+          "path": "docs/portfolio/bunzo-mobile.jpg",
+          "w": 390,
+          "h": 844
+        }
+      ],
+      "warnings": []
+    },
     {
       "slug": "easyweather",
       "name": "EasyWeather",
