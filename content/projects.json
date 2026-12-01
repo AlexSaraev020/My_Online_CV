@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-01T17:43:45.271Z",
+    "generatedAt": "2026-12-01T17:47:15.178Z",
     "user": "AlexSaraev020",
     "accountRepos": 11,
     "eligible": 5,
@@ -32,7 +32,7 @@
     ],
     "warnings": [],
     "partial": false,
-    "apiCallsRemaining": 4970
+    "apiCallsRemaining": 4952
   },
   "projects": [
     {
@@ -125,13 +125,6 @@
           "path": "docs/portfolio/bunzo-bag.jpg",
           "w": 1440,
           "h": 1080
-        },
-        {
-          "kind": "gallery",
-          "src": "https://raw.githubusercontent.com/AlexSaraev020/Bunzo_Burger/main/docs/portfolio/bunzo-mobile.jpg",
-          "path": "docs/portfolio/bunzo-mobile.jpg",
-          "w": 390,
-          "h": 844
         }
       ],
       "warnings": []
