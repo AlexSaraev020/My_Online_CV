@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generatedAt": "2026-12-24T12:57:48.821Z",
+    "generatedAt": "2026-12-24T19:26:29.117Z",
     "user": "AlexSaraev020",
-    "accountRepos": 11,
-    "eligible": 5,
+    "accountRepos": 12,
+    "eligible": 6,
     "skipped": [
       {
         "repo": "AlexSaraev020/My_Online_CV",
@@ -32,9 +32,111 @@
     ],
     "warnings": [],
     "partial": false,
-    "apiCallsRemaining": 4994
+    "apiCallsRemaining": 4992
   },
   "projects": [
+    {
+      "slug": "gentlemen-s-club",
+      "name": "Gentlemen's Club",
+      "subtitle": "One HTML file — a lookbook pinned to vertical scroll, six timed movements, a booking form that sends nothing",
+      "description": "A concept site for a traditional barbershop at number 205: a lookbook that scrolls sideways while the page scrolls down, a menu that expands in place, a booking form that validates honestly, all built in one file with no framework and no build step.",
+      "category": "Concept site",
+      "status": "live",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "WebP",
+        "Inline SVG",
+        "Google Fonts"
+      ],
+      "tags": [
+        "barbering",
+        "concept-ui",
+        "single-file",
+        "scroll-driven",
+        "css-tokens",
+        "accessibility"
+      ],
+      "year": "2026",
+      "role": "Solo — concept, art direction, interface, interaction, deployment",
+      "live": "https://alexsaraev020.github.io/Gentlemens_Club/",
+      "repo": "https://github.com/AlexSaraev020/Gentlemens_Club",
+      "updated": "2026-12-24",
+      "sections": {
+        "overview": "Gentlemen's Club is a concept site for a two-chair traditional barbershop — 205 Hallowell Row,\nMarylebone, London. One page, eleven sections: the storefront, the house line, the ritual of a cut in\nsix timed movements, the menu, the lookbook of five recent chairs, the two barbers, a wall of close\ncrops, the room itself, the gift card and the yearly club, the house rules, and the booking book.\n\nThe page is built as a printed thing rather than an app: ink `#0B0B0C`, ivory `#EFE6D2`, antique gold\n`#B8975A`, a serif display face (Cinzel), an italic accent (Cormorant Garamond) and a plain body face\n(Manrope). Prices, timings, the address and the phone number are illustrative, and the page says so\nnext to them.",
+        "problem": "Barbershop sites usually present the cut as a service list: photos in equal cards, prices in a table,\na booking widget that is really someone else's iframe. None of that says what an hour in the chair is\nactually like, which is the only thing a barber has to sell.\n\nThe brief was to make the visit legible instead — the order of the hour, who does which part of it, and\nwhat the work looks like close up — without a framework, a CMS or a booking integration, and without\npretending the shop exists.",
+        "solution": "The lookbook is the centre of the page. The five plates run sideways in a track, but there is no\nhorizontal scrollbar: the script measures the track once, makes the section that much taller than the\nviewport, and translates the track by the section's own scroll progress. Vertical scrolling reads as\nlateral movement, and each plate dissolves into the next with its own crop point, scrim and offset.\nBelow 900px, or with `prefers-reduced-motion`, the section simply un-pins and the plates stack.\n\nThe menu items are buttons with `aria-expanded`, not accordions made of divs: the row is the control,\nthe description is the thing it reveals, and the same click works on a pointer device and on a keyboard.\n\nThe booking form is the honest part. It validates service, slot, name and phone, focuses the first\nfield that failed, and then reports what it is holding — \"Skin Fade (£42, 60 min) · Marcus Vale · 16:00\n— noted locally. No booking system is connected, so nothing has been sent.\" The status line is an\n`aria-live` region, and the same sentence is what sits there before you touch anything. \"Book this\nchair\" under a barber checks that chair in the form before the jump lands.\n\nPhotography is treated as one set. Four of the interior crops in *The Club* are the same storefront\nfile cropped through CSS variables (`--cx`, `--cy`, `--rw`), so the room is re-photographed by framing\nrather than by shooting again; the wall of close crops applies one graded overlay and a per-image\nobject position so five different photographs sit in one tonal family.",
+        "features": "- Lookbook pinned to vertical scroll: five plates, dissolve between them, ghost lettering behind, un-pinned under 900px or reduced motion\n- Menu of five services with in-place expansion and four add-ons, priced and timed as one line\n- The ritual: six movements with minutes, and a gold line that draws itself down as you scroll the list\n- Booking form with real validation, chair pre-fill from a barber's card, and a status line that says plainly that nothing is sent\n- A drawn plan map (inline SVG), labelled \"not to scale\"\n- Sticky mobile book bar that appears only when no other primary call to action is on screen\n- Scroll-driven barber pole in the header, word-by-word manifesto reveal, magnetic hero button on fine pointers only\n- `prefers-reduced-motion` honoured everywhere: no pinned track, no dissolve, no magnetic button, no smooth scroll, no preloader",
+        "architecture": "One file: `index.html` with its own `<style>` and `<script>`, plus a folder of WebP plates and the\nwordmark. No dependencies, no bundler, no framework — GitHub Pages serves the folder as it is.\n\nTokens come first: brand colours are literals and everything derived from them goes through\n`color-mix(in oklab, …)` — rules, hairlines, muted text at contrast ratios written in the comments next\nto the values. Type is `clamp()`ed rather than breakpoint-switched, and the gutter is one fluid\nvariable used everywhere.\n\nThe script is one IIFE. It owns the scroll frame (pole progress, nav stuck state, hero dissolve,\nlookbook translation, club parallax, ritual line) in a single `requestAnimationFrame` loop fed by a\npassive scroll listener, so scroll costs one frame, not one listener per effect. Reveal, mobile-bar\nand section-visibility logic use `IntersectionObserver`; the anchor nav removes the hash it would\nwrite and focuses the target section, so keyboard and screen-reader users land where sighted users do.\n\n`document.documentElement` starts as `no-js` and the script removes it, so the motion-hidden states only\napply once the script is actually running.",
+        "challenges": "The pinned lookbook is a layout problem, not an animation problem: the section height has to be derived\nfrom the track's own width, and that number has to be recomputed on resize before the next frame, or\nthe plates run out of road. It also had to degrade to a plain stacked row without duplicating the markup.\n\nThe other one was honesty. A concept site wants to look finished, and the fastest way to look finished\nis a fake confirmation, a fake review count, or a photograph of a shop that does not exist. Every one\nof those is labelled instead: the price note says illustrative, the map says not to scale, the status\nline says nothing is sent.",
+        "future": "The next real step is the booking form's other half — a service that holds a chair and answers by\nmessage. Deliberately not here: no accounts, no reviews, no third-party booking embed, and no online\npayment for the gift card, which is issued at the counter in the copy."
+      },
+      "extras": [],
+      "repoUrl": "https://github.com/AlexSaraev020/Gentlemens_Club",
+      "repoName": "Gentlemens_Club",
+      "branch": "main",
+      "publishedFrom": "AlexSaraev020/Gentlemens_Club",
+      "images": [
+        {
+          "kind": "cover",
+          "src": "https://raw.githubusercontent.com/AlexSaraev020/Gentlemens_Club/main/docs/portfolio/gc-hero.jpg",
+          "path": "docs/portfolio/gc-hero.jpg",
+          "w": 1440,
+          "h": 810
+        },
+        {
+          "kind": "gallery",
+          "src": "https://raw.githubusercontent.com/AlexSaraev020/Gentlemens_Club/main/docs/portfolio/gc-ritual.jpg",
+          "path": "docs/portfolio/gc-ritual.jpg",
+          "w": 1440,
+          "h": 810
+        },
+        {
+          "kind": "gallery",
+          "src": "https://raw.githubusercontent.com/AlexSaraev020/Gentlemens_Club/main/docs/portfolio/gc-services.jpg",
+          "path": "docs/portfolio/gc-services.jpg",
+          "w": 1440,
+          "h": 810
+        },
+        {
+          "kind": "gallery",
+          "src": "https://raw.githubusercontent.com/AlexSaraev020/Gentlemens_Club/main/docs/portfolio/gc-work.jpg",
+          "path": "docs/portfolio/gc-work.jpg",
+          "w": 1440,
+          "h": 810
+        },
+        {
+          "kind": "gallery",
+          "src": "https://raw.githubusercontent.com/AlexSaraev020/Gentlemens_Club/main/docs/portfolio/gc-chairs.jpg",
+          "path": "docs/portfolio/gc-chairs.jpg",
+          "w": 1440,
+          "h": 810
+        },
+        {
+          "kind": "gallery",
+          "src": "https://raw.githubusercontent.com/AlexSaraev020/Gentlemens_Club/main/docs/portfolio/gc-wall.jpg",
+          "path": "docs/portfolio/gc-wall.jpg",
+          "w": 1440,
+          "h": 810
+        },
+        {
+          "kind": "gallery",
+          "src": "https://raw.githubusercontent.com/AlexSaraev020/Gentlemens_Club/main/docs/portfolio/gc-club.jpg",
+          "path": "docs/portfolio/gc-club.jpg",
+          "w": 1440,
+          "h": 810
+        },
+        {
+          "kind": "gallery",
+          "src": "https://raw.githubusercontent.com/AlexSaraev020/Gentlemens_Club/main/docs/portfolio/gc-booking.jpg",
+          "path": "docs/portfolio/gc-booking.jpg",
+          "w": 1440,
+          "h": 810
+        }
+      ],
+      "warnings": []
+    },
     {
       "slug": "bunzo-burger",
       "name": "Bunzo Burger",
